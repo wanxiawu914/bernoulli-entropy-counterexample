@@ -1,0 +1,11 @@
+PASS probability, logarithm, derivative, fourth-order and rounding bounds
+groups = 36028797018963968 bits = 14146130688743898613248
+lower bound in 1e-32 units (rounded down): 1493305
+strictly exceeds 1/100000000000000000000000000
+groups = 713623846352979940529142984724747568191373312 bits = 280192985288955925969719526664416536689251668985344
+lower bound in 1e-32 units (rounded down): 130990018061428636528527812232378151
+strictly exceeds 1300
+PASS strict increase, quotient ranges and support bound for the distinct list
+distinct list length 280192985288955925969719526664416536689251668985345
+PASS distinct generator boundaries and modular values
+PASS exact entropy comparison, decoding and same-size property in small models

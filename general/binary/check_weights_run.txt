@@ -1,0 +1,5 @@
+PASS all 392634 weights of one complete block against the defining integer formula
+PASS group shifts, residues, first weight and all 1536 top weights
+Total number of weights: 14146130688743898613248
+Last weight is 2 raised to the power 5091337393140855210495
+The full list is specified by repetition and was not enumerated.

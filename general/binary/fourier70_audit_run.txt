@@ -1,0 +1,6 @@
+Individual bit densities checked exactly at every knot, 2 <= J <= 8.
+J_68 > 87112285931760246646623899502532662132736/1018784360702714476212041076492458223313125 > 1/12
+Both moment brackets <= 18837619856943087816000/10^23 < 1/5
+H''(0) > (7.70 - 5.31 - 0.64) * 10^-14 = 1.75 * 10^-14
+Weighted absolute Fourier bound < 2^60
+Depth error < 2^(66-J). Uniform error 2^(-61) preserves the sign.

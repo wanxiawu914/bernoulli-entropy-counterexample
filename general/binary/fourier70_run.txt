@@ -1,0 +1,9 @@
+d 70 L=2; normalized intervals in 1e-10 units
+Jd 876826251 876826252
+positive upper 16788096039 16788096040
+negative magnitude lower 17225992006 17225992007
+G remainder upper 206861325 206861326
+D remainder upper 189158081 189158082
+normalized total upper -41876560 -41876559
+guaranteed H''(0) lower in 1e-20 units 1212256
+all rational checks passed
