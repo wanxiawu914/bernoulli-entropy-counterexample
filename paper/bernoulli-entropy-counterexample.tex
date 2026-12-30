@@ -1,0 +1,238 @@
+% Compile twice with pdfLaTeX. No external images or bibliography are needed.
+% The distributed edition uses the same body with running heads added separately.
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[a4paper,left=22mm,right=22mm,top=21mm,bottom=21.5mm,headheight=11pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{172B3B}
+\definecolor{sea}{HTML}{00675F}
+\definecolor{grey}{HTML}{465A69}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,unicode=true,
+ pdftitle={The fair coin need not maximize the entropy of a weighted sum},
+ pdfauthor={Wanxia Wu},
+ pdfsubject={A counterexample to Conjecture 3.1 of Neunhaeuserer, arXiv:2609.05546v2},
+ pdfkeywords={Bernoulli sums, Shannon entropy, concavity, Fourier analysis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input glyphtounicode
+% Text equivalents for the extensible math glyphs used in this note.
+\pdfglyphtounicode{vextendsingle}{007C}
+\pdfglyphtounicode{hatwide}{005E}
+\pdfglyphtounicode{hatwider}{005E}
+\pdfglyphtounicode{hatwidest}{005E}
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{productdisplay}{220F}
+\pdfglyphtounicode{producttext}{220F}
+\pdfglyphtounicode{integraldisplay}{222B}
+\pdfglyphtounicode{integraltext}{222B}
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{angbracketleftbig}{27E8}
+\pdfglyphtounicode{angbracketrightbig}{27E9}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{angbracketleftBig}{27E8}
+\pdfglyphtounicode{angbracketrightBig}{27E9}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{angbracketleftbigg}{27E8}
+\pdfglyphtounicode{angbracketrightbigg}{27E9}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfglyphtounicode{angbracketleftBigg}{27E8}
+\pdfglyphtounicode{angbracketrightBigg}{27E9}
+\pdfgentounicode=1
+\fi
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus .3pt minus .2pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\jot}{3pt}
+\setlength{\abovedisplayskip}{5.2pt}
+\setlength{\belowdisplayskip}{5.2pt}
+\setlength{\abovedisplayshortskip}{2.5pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\startbody}{\fontsize{10.6}{13.05}\selectfont}
+\newcommand{\heading}[2]{\par\vspace{4.8pt}{\sffamily\bfseries\fontsize{13.1}{15}\selectfont\color{ink}%
+ \textcolor{sea}{#1}\hspace{.8em}#2\par}\nobreak\vspace{.6pt}}
+\newcommand{\lead}[1]{\textbf{\textcolor{ink}{#1}}\enspace}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\av}[1]{\left\langle#1\right\rangle}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Ff}{\mathcal F}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\pii}{\pi_{\rm pr}}
+\newcommand{\paperref}{\href{https://arxiv.org/abs/2609.05546v2}{arXiv:2609.05546v2}}
+\newcommand{\moref}{\href{https://mathoverflow.net/questions/514729}{MathOverflow 514729}}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\sffamily\footnotesize\color{grey}WANXIA WU\hfill ENTROPY OF WEIGHTED BERNOULLI SUMS}%
+ \def\@oddfoot{\sffamily\footnotesize\color{grey}Research draft\hfill \thepage\hspace{.3em}/\hspace{.3em}3}%
+ \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\ifdefined\BodyOnly\pagestyle{empty}\else\pagestyle{paper}\fi
+\raggedbottom
+\begin{document}
+\color{ink}\startbody
+{\sffamily\bfseries\fontsize{21}{24.3}\selectfont
+ The fair coin need not maximize\\
+ the entropy of a weighted sum\par}
+\vspace{.8pt}
+{\sffamily\fontsize{10.9}{13}\selectfont\textbf{Wanxia Wu}\hspace{1.1em}%
+ \textcolor{grey}{30 December 2026}\par}
+\vspace{2.5pt}
+\textcolor{sea}{\rule{\linewidth}{.7pt}}\par
+\lead{Theorem.}There are strictly increasing positive integers $1=w_1<\cdots<w_N$ and a number $0<s<1/2$ such that, for independent $X_i\sim\operatorname{Bernoulli}(p)$ with a common parameter,
+\[
+ H_w(1/2-s)=H_w(1/2+s)>H_w(1/2),
+ \qquad H_w(p)=H\Big(\sum_{i=1}^N w_iX_i\Big).
+ \tag{1}
+\]
+The weights can be chosen so that any two subsets with equal sums have equal cardinalities.
+
+This disproves Conjecture 3.1 of Neunh\"auserer [1] and answers [2]. Indeed, set $a_j=1+\sum_{i\le j} w_i$.
+Then $a_1=2$ and the right shifts in the recursion have sizes $w_i$. With positions numbered from zero, the final position has the law of $\sum_i w_i(1-X_i)$. Reflection preserves entropy and gives the equality in (1). Concavity would give the opposite weak inequality. The sequence may be extended after $N$.
+
+\lead{Idea of the proof.}For a smooth family of positive densities $g_t$ on a compact torus, write $\Hh(t)=-\int g_t\log g_t$ with natural logarithms. Since $\int g_t=1$, differentiation gives
+\[
+ -\Hh''(0)=\int\frac{(g'_0)^2}{g_0}+\int g''_0\log g_0 .
+\]
+We arrange for every ordered pair of distinct coordinate directions to contribute a negative term to the second integral. After a common normalization, their combined effect grows quadratically in the dimension and dominates the remaining terms. Section 2 proves this sign for three limiting Fourier series. Sections 3 and 4 transfer the resulting midpoint inequality to finitely many ordinary integer weights.
+
+\heading{1}{Two classes of frequencies}
+Let $d\ge4$ be even, $D=d-1$, and $b_i=e_i-e_d$ for $1\le i<d$, using the standard basis of $\mathbb R^d$. Put
+\[
+ B=\left[b_1,\ldots,b_{d-2},\tfrac12\textstyle\sum_{i<d}b_i\right],
+ \qquad v_i=B^\top e_i \quad (1\le i\le d).
+\]
+Index the characters of $\T^D=(\mathbb R/\Z)^D$ by $k=Bn$, $n\in\Z^D$. These labels cover exactly once all zero-sum vectors with entries either all in $\Z$ or all in $\Z+1/2$. Indeed, twice the last column minus the sum of the others is $b_{d-1}$. The last column represents the half-integral coset, and $B$ has full column rank.
+
+Set $t=2p-1$. For each $i$ and $1\le j\le J$ take $\ell_j$ independent steps $2^{-j}v_i(X-1/2)$, with $\ell_1=1$ and $\ell_j=4$ thereafter. Every step uses a fresh bit. The Fourier coefficients of the law of their sum modulo one are
+\[
+ P_{J,t}(k)=\prod_{i=1}^{d}\prod_{j=1}^{J}
+ \left(\cos\frac{\pi k_i}{2^j}+\ii t\sin\frac{\pi k_i}{2^j}\right)^{\ell_j}.
+ \tag{2}
+\]
+At each frequency take the value and the first two $t$-derivatives at zero, then let $J\to\infty$. The angles are summable at fixed $k$. Denote the three resulting Fourier series by $1+h$, $l$, and $j_*+K$, where $K$ is the integral-frequency part of the last series. We use the positive sign in the Fourier transform and normalized Haar measure throughout.
+
+\lead{Integral labels.}A nonzero even coordinate produces four vanishing factors. Each odd coordinate gives one vanishing factor at level one. The zero-sum constraint requires at least two nonzero coordinates for a nonzero label. Only the pair $m,-m$ with $m$ odd can contribute, and only to the second derivative. Its two level-one factors multiply to $t^2$. Since $\prod_{j\ge2}\cos(\pi x/2^j)=\sinc(\pi x/2)$, where $\sinc x=\sin(x)/x$, we obtain
+\[
+ \wh K\big(m(e_i-e_j)\big)=2\rho m^{-8},
+ \qquad \rho=(2/\pi)^8,\quad i\ne j,\quad m=1,3,5,\ldots .
+ \tag{3}
+\]
+All other coefficients of $K$ vanish. The frequency zero gives $1,0,0$ in the three series.
+
+\newpage
+\lead{Half-integral labels.}Write $r_i=2k_i$. All $r_i$ are odd and $\sum_i r_i=0$. Define
+\[
+ a=\frac{32\sqrt2}{\pi^4},\quad c_r=\frac{\operatorname{sgn}\cos(\pi r/4)}{r^4},
+ \quad U=\sum_{i,j}\ell_j\tan\frac{\pi r_i}{2^{j+1}},
+ \quad V=\sum_{i,j}\ell_j\tan^2\frac{\pi r_i}{2^{j+1}},
+\]
+where $j\ge1$. The cosine product and differentiation of (2) yield
+\[
+ \wh h(k)=a^d\prod_i c_{r_i},\qquad
+ \wh l(k)=\ii U\wh h(k),\qquad
+ \wh {j_*}(k)=(V-U^2)\wh h(k).
+ \tag{4}
+\]
+For any odd $r$, the tangent in absolute value is at most $2^j$ when $j\le\lceil\log_2|r|\rceil$, by the distance to the nearest pole. For later levels use $|\tan x|\le4|x|/\pi$ for $|x|\le\pi/4$, giving $2|r|2^{-j}$. Thus $|U|=O(\sum_i |r_i|)$ and $V=O(\sum_i r_i^2)$, with absolute constants. All three series are real by conjugate symmetry and absolutely convergent for each fixed $d$, even if the zero-sum restriction is dropped in the majorant. Summing over signed odd integers gives
+\[
+ \norm h_\infty\le\left(a\sum_{r\ {\rm odd}} |r|^{-4}\right)^d
+ = (2\sqrt2/3)^d=:\eta_d,\qquad \norm K_\infty=O(d^2).
+ \tag{5}
+\]
+
+\heading{2}{The sign of the entropy curvature}
+Write $\langle\cdot\rangle$ for the average on a circle of length $2\pi$. In the next two sums $r$ runs through all signed odd integers. Define
+\[
+ Q(\theta)=\sum_r c_r^2 e^{\ii r\theta},\quad
+ C_m(\theta)=\sum_r c_r c_{2m-r}e^{\ii r\theta},\quad
+ W=a^{2d}\av{Q^{d-2}}>0.
+\]
+Here $Q$ is real, $Q(0)>0$ and $d-2$ is even. Circle averaging selects the terms with $\sum_i r_i=0$. For $s=0,2,4$ this gives, summing over half-integral labels,
+\[
+ \sum_k|\wh h(k)|^2\sum_i|r_i|^s
+ =d a^{2d}\left\langle Q^{d-2} Q\sum_r |r|^s c_r^2 e^{\ii r\theta}\right\rangle=O(dW).
+ \tag{6}
+\]
+The two other factors in the average are bounded uniformly in $d$. Canceling $U^2$ in (4) by Parseval gives
+\[
+ \int l^2+\int j_*h=\sum_k V|\wh h(k)|^2=O(dW).
+ \tag{7}
+\]
+Also $\norm h_2^2=O(W)$ and $\norm l_2^2+\norm{j_*}_2\norm h_2=O(d^2W)$ by (6) and $(\sum_i|r_i|)^4\le d^3\sum_i r_i^4$.
+
+At the frequencies in (3), the sign follows from the convolution identity
+\[
+ \wh{h^2}\big(m(e_i-e_j)\big)=a^{2d}\av{|C_m|^2 Q^{d-2}}\ge0 .
+ \tag{8}
+\]
+The two distinguished coordinates have partners $2m-r_i$ and $-2m-r_j$. They give conjugate factors since $c_{-r}=c_r$. Each other coordinate pairs with its negative. For $m=1$ the term $r=1$ in $C_1$ has modulus one, and the rest have total modulus at most $2\sum_{j\ge1}(4j^2-1)^{-4}\le(2/81)(1+1/7)<0.04$. Keeping just $m=1$ in (3) therefore gives
+\[
+ \tfrac12\int Kh^2\ge (0.96)^2\rho\,d(d-1) W.
+ \tag{9}
+\]
+Since $\int Kh=0$ by disjoint Fourier support, for $\eta_d<1/2$ we have
+\[
+ \Ff:=\int\frac{l^2}{1+h}+\int(j_*+K)\log(1+h)
+ =\int l^2+\int j_*h-\tfrac12\int Kh^2+\mathcal R .
+\]
+The Taylor bounds for the reciprocal and the logarithm give
+\[
+ |\mathcal R|\le2\eta_d\big(\norm l_2^2+\norm{j_*}_2\norm h_2+
+                         \norm K_\infty\norm h_2^2\big)=O(\eta_d d^2 W).
+\]
+Divide by $d^2 W$. By (7) and (9), $\Ff<0$ for all sufficiently large even $d$. Fix such a $d$.
+
+\newpage
+\heading{3}{A strict inequality at three fixed parameters}
+Smooth the finite $J$ model by adding an independent Gaussian modulo one with covariance $\sigma^2(1-t^2)I_D$. Its positive density $g_t$ has Fourier coefficients $P_{J,t}(Bn)e^{-\beta_n(1-t^2)}$, where $\beta_n=2\pi^2\sigma^2|n|^2$. For $|t|\le1/2$ each factor in (2) has modulus at most one. The sum of the absolute first derivatives of the individual factors, with multiplicities, is at most $4\pi\sum_i|k_i|$. Its square bounds the second derivative of their product in absolute value. Thus, for fixed $\sigma>0$, a polynomial times a Gaussian dominates all three series independently of $J$.
+
+Let $J\to\infty$ at $t=0$. The density and its first two parameter derivatives converge uniformly, with limiting coefficients
+\[
+ e^{-\beta_n}\wh{1+h},\qquad e^{-\beta_n}\wh l,\qquad
+ e^{-\beta_n}\left(\wh{j_*}+\wh K+2\beta_n\wh{1+h}\right).
+\]
+The last term accounts for the dependence of the smoothing on $t$. As $\sigma\downarrow0$ these converge in $\ell^1$ to the three original coefficient sequences by absolute summability and boundedness of $x e^{-x}$ for $x\ge0$. The argument only uses the three series at zero. It makes no density assumption for an infinite biased expansion.
+
+Since $1+h>1/2$, first choose $\sigma>0$ small and then $J$ finite and large so that $\Hh(t)=-\int g_t\log g_t$ satisfies
+\[
+ -\Hh''(0)=\left.\left(\int (g'_t)^2/g_t+\int g''_t\log g_t\right)\right|_{t=0}<0 .
+\]
+Fix $0<t_*<1/2$ and $\Delta>0$ such that $\D\Hh:=(\Hh(t_*)+\Hh(-t_*))/2-\Hh(0)>2\Delta$.
+Below $\D$ always denotes this same three-point difference.
+
+\lead{Finite grids.}Use $G=\prod_{\nu=1}^D\Z/M_\nu\Z$ for large odd moduli, embedding each coordinate by division by $M_\nu$. Round each step in grid units to the nearest even integer in each coordinate. Thus the centering shift is a grid translation. For fixed $n$ the coefficients of these steps converge to (2). To realize the smoothing, add $\lfloor2\sigma^2 M_\nu^2\rfloor$ independent pairs $X-X'$ of fresh bits in coordinate $\nu$. Both bits have parameter $p$. The multiplier is
+\[
+ \left[1-(1-t^2)\sin^2(\pi n_\nu/M_\nu)\right]^{\lfloor2\sigma^2 M_\nu^2\rfloor}
+ \longrightarrow e^{-2\pi^2\sigma^2(1-t^2)n_\nu^2}.
+\]
+For $|n_\nu|\le M_\nu/2$ it is at most $e^{-3\sigma^2 n_\nu^2}$ for large moduli, using $|\sin(\pi n_\nu/M_\nu)|\ge2|n_\nu|/M_\nu$. Let $Y_t$ be the joint grid output. By dominated convergence and Fourier inversion, $|G|\Pr(Y_t=x)$ converges uniformly on grid points to $g_t$. Riemann sums give $H(Y_t)-\log|G|\to\Hh(t)$ at all three parameters. Hence $\D H(Y_t)>\Delta$ whenever the smallest modulus is sufficiently large.
+
+\heading{4}{One ordinary integer sum}
+Take $m$ independent grids using $mD$ distinct odd primes in $[m,2m^2]$. For large $m$ there are enough primes since $4^k/(2k+1)\le\binom{2k}{k}\le(2k)^{\pii(2k)}$ with $k=m^2$, where $\pii$ counts primes. Each prime power in the factorial valuation formula contributes at most one to the exponent. There are $b=O(m^5)$ bits in total.
+
+Let $M$ be the product of the moduli. Drop fixed translations. By the Chinese remainder theorem choose $1\le u_i\le M$ with the required steps on its own grid and zero on all others. Put $v_i^*=u_i+(i-1)M$, $V=\sum_i v_i^*X_i$, $C=1+\sum_i v_i^*$ and $K_0=\sum_i X_i$. Then $V\bmod M$ records all grid outputs and $\lfloor V/M\rfloor\le b(b+1)/2$. With a fresh bit $X_0$, set $S=X_0+2(CK_0+V)$. This gives strictly increasing weights starting with 1. Parity and division by $C$ recover $X_0,K_0,V$, so equal sums require equal cardinalities.
+
+At the two endpoints use the joint grid entropy as a lower bound. At the center charge the extra information in $X_0,K_0,\lfloor V/M\rfloor$ only once. Thus $\D H(S)>m\Delta-\log[2(b+1)(1+b(b+1)/2)]>0$ for large $m$. Complementation gives (1) with $s=t_*/2$.\hfill$\square$
+
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.45pt}}\par
+{\fontsize{8.65}{10.4}\selectfont\color{grey}
+[1] J. Neunh\"auserer, \emph{Recursive overlap Bernoulli distributions and an entropy concavity conjecture}, \paperref, Conjecture 3.1.\\
+{}[2] J. Neunh\"auserer, \emph{A recursive overlap construction of finite Bernoulli-sum laws and an entropy-concavity conjecture}, \moref.\par
+\textbf{AI disclosure.} Generative AI was used to develop the mathematical argument and prepare this manuscript. The proof is a research draft for independent scrutiny and has not undergone external peer review.\par}
+\end{document}
