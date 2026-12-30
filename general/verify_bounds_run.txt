@@ -1,0 +1,8 @@
+PASS rational inequalities for d=512, L=4
+density base upper      0.949274917081
+positive upper          8.048040000000
+opposing lower          12.665029481179
+remainder upper         0.000644096000
+sum upper              -4.616345385179
+Certified F/(d W) < -4 and F < -2^(-1400).
+PASS 12 exact finite checks of the square identity; these checks are supplementary.

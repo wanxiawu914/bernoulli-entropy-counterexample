@@ -1,0 +1,15 @@
+PASS rational inequalities for d=512, L=4
+density base upper      0.949274917081
+positive upper          8.048040000000
+opposing lower          12.665029481179
+remainder upper         0.000644096000
+sum upper              -4.616345385179
+Certified F/(d W) < -4 and F < -2^(-1400).
+PASS explicit constants A1-A10 (exact, no floating-point thresholds)
+  b <= 1178285777716787542528 < 2^71, N+1 < 2^1831
+  combined low-frequency angle error before small factors <= 2^(-2087818)
+  entropy increase > 518792 nats for the amplified list
+PASS exact paired-bit multiplier and second derivative
+PASS all 512 inputs of a small CRT construction; 480 sums
+PASS exact fourth derivative identities for 315 occupied grid points
+PASS supplementary double-precision grid test, 385 characters, max error 3.47e-15

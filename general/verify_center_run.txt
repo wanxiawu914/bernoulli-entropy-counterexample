@@ -1,0 +1,4 @@
+PASS exact common-parameter bounds B1-B3 and 10 Bezout identities
+PASS scored carry test, J=3, total rows=2^18, support union=1534, exact L1 distances 2555/65536, 5275/32768, 28113/32768
+PASS scored carry test, J=7, total rows=2^38, support union=27454, exact L1 distances 166216293/68719476736, 187309801/17179869184, 2155791049/34359738368
+PASS scored carry test, J=10, total rows=2^53, support union=220990, exact L1 distances 10637639401/35184372088832, 3085520557185/2251799813685248, 8927354556695/1125899906842624
